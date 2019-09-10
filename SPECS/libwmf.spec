@@ -1,7 +1,7 @@
 Summary: Windows MetaFile Library
 Name: libwmf
 Version: 0.2.9
-Release: 4%{?dist}
+Release: 8%{?dist}
 Group: System Environment/Libraries
 #libwmf is under the LGPLv2+, however...
 #1. The tarball contains an old version of the urw-fonts under GPL+.
@@ -13,6 +13,7 @@ Source: https://github.com/caolanm/libwmf/archive/v%{version}.tar.gz
 URL: https://github.com/caolanm/libwmf
 
 Patch0: covscan.patch
+Patch1: 0001-merge-in-fixes-for-libgd-CVE-2019-6978.patch
 
 Requires: urw-fonts
 Requires: %{name}-lite = %{version}-%{release}
@@ -46,6 +47,7 @@ using libwmf.
 %prep
 %setup -q
 %patch0  -p1 -b .covscan
+%patch1  -p1 -b .CVE-2019-6978
 f=README ; iconv -f iso-8859-2 -t utf-8 $f > $f.utf8 ; mv $f.utf8 $f
 
 %build
@@ -101,6 +103,18 @@ sed -i $RPM_BUILD_ROOT%{_datadir}/libwmf/fonts/fontmap -e 's#libwmf/fonts#fonts/
 
 
 %changelog
+* Wed Aug 14 2019 Caolán McNamara <caolanm@redhat.com> - 0.2.9-8
+- Related: rhbz1717799 fix clang warning
+
+* Wed Aug 14 2019 Caolán McNamara <caolanm@redhat.com> - 0.2.9-7
+- Related: rhbz1717799 bump n-v-r
+
+* Wed Mar 06 2019 Caolán McNamara <caolanm@redhat.com> - 0.2.9-6
+- Related: rhbz1679006 bump n-v-r
+
+* Tue Feb 26 2019 Caolán McNamara <caolanm@redhat.com> - 0.2.9-5
+- Resolves: rhbz1679006 libgd CVE-2019-6978
+
 * Fri Aug 10 2018 Caolán McNamara <caolanm@redhat.com> - 0.2.9-4
 - Related: rhbz#1602602 fix more clang warnings
 
